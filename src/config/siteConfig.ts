@@ -45,7 +45,7 @@ export const siteConfig: SiteConfig = {
 	title: "椰汁's blog",
 
 	// 站点副标题
-	subtitle: "椰汁博客",
+	subtitle: "",
 
 	// 站点 URL
 	site_url: "https://blog.132614.xyz",
