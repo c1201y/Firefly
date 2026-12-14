@@ -12,7 +12,7 @@ export const profileConfig: ProfileConfig = {
 	name: "椰汁",
 
 	// 个人签名
-	bio: "Hello, I'm 椰汁.",
+	bio: "赐你，众星俱焚的曙光.",
 
 	// 链接配置
 	// 已经预装的图标集：fa7-brands，fa7-regular，fa7-solid，material-symbols，simple-icons
