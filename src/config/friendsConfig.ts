@@ -17,7 +17,7 @@ export const friendsPageConfig: FriendsPageConfig = {
 	showComment: true,
 
 	// 是否开启随机排序配置，如果开启，就会忽略权重，构建时进行一次随机排序
-	randomizeSort: false,
+	randomizeSort: true,
 };
 
 // 友链配置
@@ -36,16 +36,16 @@ export const friendsConfig: FriendLink[] = [
 		imgurl: "https://www.mxw2024.top/favicon.ico",
 		desc: "",
 		siteurl: "https://www.mxw2024.top/",
-		tags: ["Blog"],
+		tags: ["个人主页"],
 		weight: 98,
 		enabled: true,
 	},
 	{
 		title: "椰汁の主页",
-		imgurl: "https://free.picui.cn/free/2026/03/23/69c12fe83f7a4.jpg",
+		imgurl: "https://chn.picui.cn/14958/2026/12/13/6b1e1ee4a5308.jpg",
 		desc: "",
 		siteurl: "https://home.132614.xyz",
-		tags: ["Blog"],
+		tags: ["个人主页"],
 		weight: 97,
 		enabled: true,
 	},
@@ -156,15 +156,6 @@ export const friendsConfig: FriendLink[] = [
 		siteurl: "https://keiyan.top",
 		tags: ["Blog"],
 		weight: 85,
-		enabled: true,
-	},
-	{
-		title: "他说",
-		imgurl: "https://090909.top/assets/images/avatar.webp",
-		desc: "",
-		siteurl: "https://090909.top/",
-		tags: ["Blog"],
-		weight: 84,
 		enabled: true,
 	},
 	{
