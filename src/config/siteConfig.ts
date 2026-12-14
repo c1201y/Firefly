@@ -42,7 +42,7 @@ const pages = resolvePageToggles({
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "椰汁's blog",
+	title: "椰汁's Blog",
 
 	// 站点副标题
 	subtitle: "",
@@ -52,7 +52,7 @@ export const siteConfig: SiteConfig = {
 
 	// 站点描述
 	description:
-		"椰汁的博客喵，记录生活～",
+		"欢迎来到椰汁的博客喵～",
 
 	// 站点关键词
 	keywords: [
@@ -262,7 +262,7 @@ export const siteConfig: SiteConfig = {
 	// ── Bilibili配置 ──────────────────────────────────
 	bilibili: {
 		// 你的 Bilibili 用户 UID
-		uid: "38932988",
+		uid: "3546609547741581",
 	},
 
 	// ── 番组计划bangumi配置 ──────────────────────────────────
