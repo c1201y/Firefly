@@ -8,6 +8,7 @@
 |---|---|---|
 | `public/admin/index.html` | 写作页面（登录 + 文章/动态 + Markdown 工具栏 + 实时预览 + 字数统计 + 图片上传 + 多份草稿箱） | `https://你的域名/admin` |
 | `functions/api/write.js` | 服务端函数：登录签发签名令牌、校验令牌后发布文章/动态、上传图片到仓库 public 目录 | `https://你的域名/api/write`（前端自动调用，不用手动访问） |
+| `worker.js` + `wrangler.jsonc` | Cloudflare Workers 入口：把 `/api/write` 路由到上面的函数，其余走静态资产，并让面板允许配置变量和密钥 | Workers 部署用 |
 
 ### 页面功能一览
 
@@ -52,16 +53,19 @@
 
 ## 第三步：配置环境变量（在你的托管平台）
 
-### 如果你用 Cloudflare Pages
+> **当前站点部署在 Cloudflare Workers（Static Assets 模式）**，请按下面「Cloudflare Workers」一节操作。
+> 如果面板提示「**不能将变量添加到只有静态资产的 Worker**」，说明 `wrangler.jsonc` 缺 `main` 入口或 `assets.binding`——本仓库已补好 `main: "./worker.js"` 和 `assets.binding: "ASSETS"`，重新部署一次该提示即消失，然后就能加变量了。
 
-1. 控制台 → 你的 Pages 项目 → **Settings** → **Environment variables**
-2. 在 **Production** 下逐个添加：
+### 如果你用 Cloudflare Workers（当前部署方式）
+
+1. 控制台 → **Workers & Pages** → 你的 Worker → **Settings** → **Variables and Secrets**
+2. 点 **Add**，逐个添加（敏感项类型选 **Secret**）：
 
 | 变量名 | 值 | 必填 | 说明 |
 |---|---|---|---|
-| `GITHUB_TOKEN` | `github_pat_...` | ✅ | 第一步的 Token，建议设为 **Secret** |
-| `WRITE_PASSWORD` | 登录密码 | ✅ | 建议设为 **Secret** |
-| `SESSION_SECRET` | 随机字符串 | 建议 | 令牌签名密钥，建议设为 **Secret** |
+| `GITHUB_TOKEN` | `github_pat_...` | ✅ | 第一步的 Token，类型选 **Secret** |
+| `WRITE_PASSWORD` | 登录密码 | ✅ | 类型选 **Secret** |
+| `SESSION_SECRET` | 随机字符串 | 建议 | 令牌签名密钥，类型选 **Secret** |
 
 3. 可选变量（不填用默认值）：
 
@@ -73,6 +77,12 @@
 | `SESSION_TTL_H` | `168` | 登录有效期（小时），默认 7 天 |
 
 4. 保存后**重新部署**一次（环境变量改动需重新构建才生效）。
+5. 注意：Workers 每次部署会按 `wrangler.jsonc` 重写绑定列表，但上面这些 **Secret 保存在面板里、不会被部署覆盖**，放心。
+
+### 如果你用 Cloudflare Pages
+
+1. 控制台 → 你的 Pages 项目 → **Settings** → **Environment variables**
+2. 在 **Production** 下添加上表同样的 3 个变量（敏感项选 **Secret**），保存后重新部署。
 
 ### 如果你用 EdgeOne Pages
 
@@ -84,12 +94,13 @@
 
 ---
 
-## 第四步：确认 functions 目录会被部署
+## 第四步：确认 API 会被部署
 
+- **Cloudflare Workers（当前）**：由根目录 `worker.js`（`wrangler.jsonc` 的 `main`）接管 `/api/write`，其余请求由 `assets.binding: "ASSETS"` 返回静态文件。这两个文件已就位，构建输出仍是 `dist`。
 - **Cloudflare Pages**：构建输出 `dist`，Functions 目录是根目录的 `functions/`，默认自动识别。确认 **Functions directory** 指向 `functions`。
 - **EdgeOne Pages**：同样识别根目录 `functions/`，一般无需设置。
 
-部署后访问 `/api/write` 若返回 404，多半是这个目录没被识别，去平台检查。
+部署后访问 `/api/write` 若返回 404，检查 Worker 的 `main` 是否指向 `worker.js`（Workers）或 Functions 目录是否被识别（Pages / EdgeOne）。
 
 ---
 
